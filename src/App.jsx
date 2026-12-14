@@ -8,7 +8,7 @@ import { SimulateView } from './components/phases/SimulateView.jsx';
 import { PracticeView } from './components/phases/PracticeView.jsx';
 import { ReflectView } from './components/phases/ReflectView.jsx';
 import { PythonLabModal } from './components/playground/PythonLabModal.jsx';
-import { getMuted, stopNarration, toggleMuted } from './utils/audio.js';
+import { getMuted, stopNarration, subscribeMuted, toggleMuted } from './utils/audio.js';
 import { playClickSfx, playPhaseCompleteSfx } from './utils/sfx.js';
 
 const STORAGE_KEY = 'intellia360_g4_python_install_ide_v1';
@@ -29,8 +29,9 @@ export default function App() {
   const [isMuted, setIsMuted] = useState(getMuted());
   const [isLabOpen, setIsLabOpen] = useState(false);
 
-  // Restore saved learner progress
+  // Restore saved learner progress & sync mute state across header and phases
   useEffect(() => {
+    const unsubscribeMute = subscribeMuted(setIsMuted);
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -45,6 +46,7 @@ export default function App() {
     } catch {
       // Ignore storage errors
     }
+    return unsubscribeMute;
   }, []);
 
   useEffect(() => {

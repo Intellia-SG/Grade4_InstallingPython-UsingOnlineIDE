@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Volume2, VolumeX, Lightbulb, CheckCircle2, AlertCircle } from 'lucide-react';
-import { getMuted, subscribeSpeaking } from '../../utils/audio.js';
+import { getMuted, subscribeMuted, subscribeSpeaking } from '../../utils/audio.js';
 
 /**
  * Primary translucent glass card matching Intellia360 Reference (.glass-card).
@@ -32,10 +32,16 @@ export function StageCard({ children, accentColor = 'cyan', className = '' }) {
  */
 export function VoiceButton({ onClick, label = 'Hear Voice', variant = 'yellow', className = '' }) {
   const [speaking, setSpeaking] = useState(false);
+  const [muted, setMutedState] = useState(getMuted());
 
-  useEffect(() => subscribeSpeaking(setSpeaking), []);
-
-  const muted = getMuted();
+  useEffect(() => {
+    const unsubSpeak = subscribeSpeaking(setSpeaking);
+    const unsubMute = subscribeMuted(setMutedState);
+    return () => {
+      unsubSpeak();
+      unsubMute();
+    };
+  }, []);
   const baseStyles =
     variant === 'yellow'
       ? 'bg-[#ffd54f] hover:bg-[#ffe082] text-[#0a0a2e] font-extrabold shadow-[0_4px_15px_rgba(0,0,0,0.3)]'

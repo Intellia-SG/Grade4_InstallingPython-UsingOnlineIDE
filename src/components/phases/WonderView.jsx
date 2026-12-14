@@ -1,10 +1,26 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Sparkles, Monitor, Globe, Music } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+  Monitor,
+  Globe,
+  Music,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { WONDER_INTRO, WONDER_MYSTERY_OBJECTS } from '../../data/wonderContent.js';
-import { StageCard, VoiceButton } from '../common/UIPrimitives.jsx';
+import { StageCard } from '../common/UIPrimitives.jsx';
 import { WonderIcon } from '../common/PhaseIcons.jsx';
 import { ByteMascot, PythonLogoSvg } from '../common/ByteMascot.jsx';
-import { narrate, preloadNarration } from '../../utils/audio.js';
+import {
+  getMuted,
+  narrate,
+  preloadNarration,
+  stopNarration,
+  subscribeMuted,
+  toggleMuted,
+} from '../../utils/audio.js';
 import { wonderNarration } from '../../utils/narration.js';
 
 const WONDER_STORAGE_KEY = 'intellia360_g4_wonder_mystery_v2';
@@ -110,9 +126,24 @@ function MysteryComputerIllustration({ selectedObj, exploredIds }) {
 export function WonderView({ onCompletePhase }) {
   const [selectedObj, setSelectedObj] = useState(null);
   const [exploredIds, setExploredIds] = useState({});
+  const [isMuted, setIsMuted] = useState(getMuted());
 
   useEffect(() => {
-    preloadNarration(wonderNarration());
+    return subscribeMuted(setIsMuted);
+  }, []);
+
+  useEffect(() => {
+    const segments = wonderNarration();
+    preloadNarration(segments);
+    // Slight zero-tick deferral skips React StrictMode's synthetic first mount cleanly
+    const timer = setTimeout(() => {
+      narrate(segments);
+    }, 0);
+
+    return () => {
+      clearTimeout(timer);
+      stopNarration();
+    };
   }, []);
 
   useEffect(() => {
@@ -167,7 +198,7 @@ export function WonderView({ onCompletePhase }) {
       </div>
 
       {/* Refined Byte Introduction Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#121038]/85 border border-white/15 p-4 mb-5">
+      <div className="flex items-start sm:items-center justify-between gap-3 rounded-2xl bg-[#121038]/85 border border-white/15 p-4 mb-5">
         <div className="flex items-start sm:items-center gap-3.5">
           <ByteMascot
             mood={discoveredBothWays ? 'cheering' : selectedObj?.byteMood || 'curious'}
@@ -181,11 +212,20 @@ export function WonderView({ onCompletePhase }) {
             </p>
           </div>
         </div>
-        <VoiceButton
-          onClick={() => narrate(wonderNarration())}
-          label="Hear Voice"
-          className="self-start sm:self-center shrink-0"
-        />
+        <button
+          type="button"
+          onClick={() => toggleMuted()}
+          title={isMuted ? 'Unmute Voice' : 'Mute Voice'}
+          aria-label={isMuted ? 'Unmute Voice' : 'Mute Voice'}
+          aria-pressed={isMuted}
+          className={`w-10 h-10 rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition-all hover:scale-110 active:scale-95 ${
+            isMuted
+              ? 'bg-[#451428]/85 border-rose-400/50 text-rose-200 hover:border-rose-300'
+              : 'bg-[#121038]/90 border-[#ffc107]/50 text-[#ffd54f] hover:border-[#ffd54f] hover:shadow-[0_0_16px_rgba(255,213,79,0.4)]'
+          }`}
+        >
+          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
       </div>
 
       {/* ONE MYSTERY SECTION */}

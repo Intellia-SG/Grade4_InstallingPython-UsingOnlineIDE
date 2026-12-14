@@ -7,15 +7,18 @@ import { VOICE_ID, MODEL_ID, VOICE_SETTINGS } from './voiceConfig.js';
  * 2. In-memory elevenLabsCache for previously fetched dynamic segments.
  * 3. Serverless proxy (/api/elevenlabs) or direct ElevenLabs TTS API using
  *    VITE_ELEVENLABS_API_KEY and VITE_ELEVENLABS_VOICE_ID (default Xb7hH8MSUJpSbSDYk0k2).
- * 4. Preloads segment i+1 while segment i plays and cancels overlapping narration.
+ * 4. Mute/unmute controls audio.muted without stopping or restarting narration.
+ * 5. Graceful autoplay-blocked fallback via one-time user-interaction resume listener.
  */
 
 let isMuted = false;
 let currentAudio = null;
 let playbackSessionId = 0;
 let speakingListeners = new Set();
+let muteListeners = new Set();
 let isCurrentlySpeaking = false;
 let elevenLabsAuthFailed = false;
+let activeUnlockCleanup = null;
 
 const preloadCache = new Map();
 const elevenLabsCache = new Map();
@@ -32,10 +35,26 @@ function notifySpeaking(speaking) {
   });
 }
 
+function notifyMuted(muted) {
+  muteListeners.forEach((listener) => {
+    try {
+      listener(muted);
+    } catch {
+      // Ignore listener errors
+    }
+  });
+}
+
 export function subscribeSpeaking(listener) {
   speakingListeners.add(listener);
   listener(isCurrentlySpeaking);
   return () => speakingListeners.delete(listener);
+}
+
+export function subscribeMuted(listener) {
+  muteListeners.add(listener);
+  listener(isMuted);
+  return () => muteListeners.delete(listener);
 }
 
 export function getMuted() {
@@ -44,9 +63,14 @@ export function getMuted() {
 
 export function setMuted(muted) {
   isMuted = Boolean(muted);
-  if (isMuted) {
-    stopNarration();
+  if (currentAudio) {
+    try {
+      currentAudio.muted = isMuted;
+    } catch {
+      // Ignore mute errors
+    }
   }
+  notifyMuted(isMuted);
   return isMuted;
 }
 
@@ -54,8 +78,16 @@ export function toggleMuted() {
   return setMuted(!isMuted);
 }
 
+function clearPendingUnlock() {
+  if (activeUnlockCleanup) {
+    activeUnlockCleanup();
+    activeUnlockCleanup = null;
+  }
+}
+
 export function stopNarration() {
   playbackSessionId += 1;
+  clearPendingUnlock();
   if (currentAudio) {
     try {
       currentAudio.pause();
@@ -185,16 +217,21 @@ export function preloadNarration(segments = []) {
 
 function playSingleUrl(url, sessionId) {
   return new Promise((resolve) => {
-    if (isMuted || sessionId !== playbackSessionId || !url) {
+    if (sessionId !== playbackSessionId || !url) {
       resolve();
       return;
     }
 
     try {
       const audio = new Audio(url);
+      audio.muted = isMuted;
       currentAudio = audio;
 
+      let settled = false;
       const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearPendingUnlock();
         if (currentAudio === audio) {
           currentAudio = null;
         }
@@ -204,10 +241,49 @@ function playSingleUrl(url, sessionId) {
       audio.onended = finish;
       audio.onerror = finish;
 
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(finish);
-      }
+      const tryPlay = () => {
+        if (settled || sessionId !== playbackSessionId) {
+          finish();
+          return;
+        }
+        audio.muted = isMuted;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch((err) => {
+            if (settled || sessionId !== playbackSessionId) {
+              finish();
+              return;
+            }
+            // If browser autoplay policy blocks initial playback, resume silently on first interaction
+            if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError') && typeof document !== 'undefined') {
+              clearPendingUnlock();
+              const onInteract = () => {
+                clearPendingUnlock();
+                if (settled || sessionId !== playbackSessionId) {
+                  finish();
+                  return;
+                }
+                audio.muted = isMuted;
+                const retry = audio.play();
+                if (retry && typeof retry.catch === 'function') {
+                  retry.catch(finish);
+                }
+              };
+              const opts = { passive: true };
+              document.addEventListener('click', onInteract, opts);
+              document.addEventListener('keydown', onInteract, opts);
+              activeUnlockCleanup = () => {
+                document.removeEventListener('click', onInteract, opts);
+                document.removeEventListener('keydown', onInteract, opts);
+              };
+            } else {
+              finish();
+            }
+          });
+        }
+      };
+
+      tryPlay();
     } catch {
       resolve();
     }
@@ -220,13 +296,13 @@ function playSingleUrl(url, sessionId) {
  */
 export async function speak(text, style = 'statement') {
   stopNarration();
-  if (isMuted || !text) return;
+  if (!text) return;
 
   const sessionId = playbackSessionId;
   notifySpeaking(true);
 
   const url = getCachedStaticUrl(text, style) || (await getAudioUrl(text, style));
-  if (url && !isMuted && sessionId === playbackSessionId) {
+  if (url && sessionId === playbackSessionId) {
     await playSingleUrl(url, sessionId);
   }
 
@@ -241,13 +317,13 @@ export async function speak(text, style = 'statement') {
  */
 export async function narrate(segments = []) {
   stopNarration();
-  if (isMuted || !Array.isArray(segments) || segments.length === 0) return;
+  if (!Array.isArray(segments) || segments.length === 0) return;
 
   const sessionId = playbackSessionId;
   notifySpeaking(true);
 
   for (let i = 0; i < segments.length; i += 1) {
-    if (isMuted || sessionId !== playbackSessionId) break;
+    if (sessionId !== playbackSessionId) break;
 
     const currentSeg = segments[i];
     const text = typeof currentSeg === 'string' ? currentSeg : currentSeg?.text;
@@ -261,7 +337,7 @@ export async function narrate(segments = []) {
     }
 
     const url = getCachedStaticUrl(text, style) || (await getAudioUrl(text, style));
-    if (url && !isMuted && sessionId === playbackSessionId) {
+    if (url && sessionId === playbackSessionId) {
       await playSingleUrl(url, sessionId);
     }
   }
