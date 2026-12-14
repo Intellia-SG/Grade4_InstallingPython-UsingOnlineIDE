@@ -3,6 +3,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+import { VOICE_ID as DEFAULT_VOICE_ID, MODEL_ID, VOICE_SETTINGS } from '../src/utils/voiceConfig.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
@@ -27,18 +29,9 @@ function loadEnvLocal() {
 loadEnvLocal();
 
 const API_KEY = process.env.VITE_ELEVENLABS_API_KEY || process.env.ELEVENLABS_API_KEY;
-const VOICE_ID = process.env.VITE_ELEVENLABS_VOICE_ID || 'Xb7hH8MSUJpSbSDYk0k2';
-const MODEL_ID = 'eleven_multilingual_v2';
-
-const STYLE_SETTINGS = {
-  statement: { stability: 0.55, similarity_boost: 0.78, style: 0.25 },
-  instruction: { stability: 0.58, similarity_boost: 0.78, style: 0.2 },
-  question: { stability: 0.48, similarity_boost: 0.75, style: 0.35 },
-  encouragement: { stability: 0.45, similarity_boost: 0.8, style: 0.45 },
-  emphasis: { stability: 0.62, similarity_boost: 0.82, style: 0.2 },
-  thinking: { stability: 0.5, similarity_boost: 0.76, style: 0.3 },
-  celebration: { stability: 0.38, similarity_boost: 0.82, style: 0.55 },
-};
+const VOICE_ID = process.env.VITE_ELEVENLABS_VOICE_ID || DEFAULT_VOICE_ID;
+const STYLE_SETTINGS = VOICE_SETTINGS;
+const FORCE_REGENERATE = process.argv.includes('--force');
 
 const phrases = [
   // Intro (Home Speech Bubble Voice)
@@ -178,7 +171,7 @@ async function generate() {
     const outFile = path.join(audioDir, filename);
     const publicUrl = `/assets/audio/${filename}`;
 
-    if (fs.existsSync(outFile) && fs.statSync(outFile).size > 0) {
+    if (!FORCE_REGENERATE && fs.existsSync(outFile) && fs.statSync(outFile).size > 0) {
       mapObj[text] = publicUrl;
       continue;
     }
@@ -205,7 +198,19 @@ async function generate() {
         console.error(
           'Stopping early: the ElevenLabs account in .env.local has 0 credits remaining.'
         );
+        // Preserve existing MP3 mappings for remaining phrases instead of wiping audioMap.js
+        for (let j = i; j < phrases.length; j += 1) {
+          const remText = phrases[j].text;
+          const remFile = makeFilename(remText, j);
+          const remOut = path.join(audioDir, remFile);
+          if (fs.existsSync(remOut) && fs.statSync(remOut).size > 0) {
+            mapObj[remText] = `/assets/audio/${remFile}`;
+          }
+        }
         break;
+      }
+      if (fs.existsSync(outFile) && fs.statSync(outFile).size > 0) {
+        mapObj[text] = publicUrl;
       }
       continue;
     }

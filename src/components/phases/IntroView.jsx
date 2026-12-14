@@ -66,31 +66,31 @@ export function IntroView({
   };
 
   return (
-    <div className="w-full max-w-[880px] mx-auto flex flex-col items-center text-center space-y-5 py-2 animate-[fadeIn_0.5s_ease]">
+    <div className="w-full max-w-[880px] mx-auto flex flex-col items-center text-center space-y-4 sm:space-y-5 py-1 sm:py-2 px-1 animate-[fadeIn_0.5s_ease]">
       {/* Reference .grade-badge-pill */}
-      <div className="inline-flex items-center gap-1.5 rounded-full bg-[#00e5ff]/15 border border-[#00e5ff]/40 px-4 py-1.5 text-xs sm:text-sm font-extrabold tracking-wider text-[#00e5ff] uppercase">
-        <Sparkles className="w-3.5 h-3.5" />
+      <div className="inline-flex items-center gap-1.5 rounded-full bg-[#00e5ff]/15 border border-[#00e5ff]/40 px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-sm font-extrabold tracking-wider text-[#00e5ff] uppercase">
+        <Sparkles className="w-3.5 h-3.5 shrink-0" />
         <span>GRADE 4 CODING • PYTHON MODULE</span>
       </div>
 
       {/* Reference .hero-main-title + .hero-subtitle */}
-      <div className="space-y-2">
-        <h1 className="ref-hero-title text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+      <div className="space-y-2 px-1">
+        <h1 className="ref-hero-title text-[1.95rem] sm:text-5xl font-bold tracking-tight leading-tight">
           Byte&apos;s Python Adventure
         </h1>
-        <p className="text-base sm:text-xl font-bold text-[#00e5ff] max-w-2xl mx-auto">
+        <p className="text-sm sm:text-xl font-bold text-[#00e5ff] max-w-2xl mx-auto leading-snug">
           Discover Python, prepare your computer, explore an Online IDE and become a Junior Python Coder!
         </p>
       </div>
 
       {/* Reference .hero-description-box glass card with Byte + welcome quote + voice button */}
-      <div className="w-full max-w-[740px] glass-card rounded-[24px] px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-center gap-4 text-left">
+      <div className="w-full max-w-[740px] glass-card rounded-2xl sm:rounded-[24px] px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-left">
         <ByteMascot
           mood={byteReacted ? 'cheering' : 'happy'}
-          size={64}
+          size={60}
           className="animate-float-slow shrink-0"
         />
-        <p className="text-sm sm:text-base font-semibold leading-relaxed text-white/95 flex-1 text-center sm:text-left">
+        <p className="text-xs sm:text-base font-semibold leading-relaxed text-white/95 flex-1 text-center sm:text-left">
           &quot;Hey, Explorer! I&apos;m Byte. Today, we&apos;re going on an exciting adventure to discover Python, prepare our computer and write our very first program!&quot;
         </p>
         <button
@@ -98,14 +98,14 @@ export function IntroView({
           onClick={() => narrate(introNarration())}
           aria-label="Hear Byte's welcome voice"
           title="Hear Byte's welcome voice"
-          className="w-10 h-10 rounded-full border-[1.5px] border-[#ffc107]/50 bg-[#121038]/90 hover:border-[#ffd54f] hover:shadow-[0_0_16px_rgba(255,213,79,0.4)] text-[#ffd54f] flex items-center justify-center shrink-0 transition-all hover:scale-110 active:scale-95"
+          className="w-10 h-10 rounded-full border-[1.5px] border-[#ffc107]/50 bg-[#170c45]/90 hover:border-[#ffd54f] hover:shadow-[0_0_16px_rgba(255,213,79,0.4)] text-[#ffd54f] flex items-center justify-center shrink-0 transition-all hover:scale-110 active:scale-95"
         >
           <Volume2 className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Reference .phase-cards-row (5-column horizontal glass card grid) */}
-      <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      {/* Reference .phase-cards-row (responsive across mobile, tablet, desktop) */}
+      <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
         {JOURNEY_STEPS.map((step, idx) => {
           const Icon = step.icon;
           const isCompleted = completedPhases.includes(step.id);
@@ -118,11 +118,11 @@ export function IntroView({
               disabled={!isUnlocked}
               onClick={() => isUnlocked && onSelectPhase(step.id)}
               title={isUnlocked ? `Open ${step.label}` : `Complete previous phase to unlock ${step.label}`}
-              className={`relative rounded-[16px] bg-[#1a164a]/85 border p-4 flex flex-col items-center text-center transition-all ${
+              className={`relative rounded-[16px] bg-[#1a0f47]/88 border p-3 sm:p-4 flex flex-col items-center text-center transition-all ${
                 isCompleted
                   ? 'border-[#4caf50]/70 hover:-translate-y-1.5 hover:border-[#00e5ff] hover:shadow-[0_8px_24px_rgba(0,229,255,0.3)]'
                   : isUnlocked
-                    ? 'border-white/15 hover:-translate-y-1.5 hover:bg-[#261e62]/95 hover:border-[#00e5ff] hover:shadow-[0_8px_24px_rgba(0,229,255,0.3)] cursor-pointer'
+                    ? 'border-violet-300/20 hover:-translate-y-1.5 hover:bg-[#261663]/95 hover:border-[#00e5ff] hover:shadow-[0_8px_24px_rgba(0,229,255,0.3)] cursor-pointer'
                     : 'border-white/10 opacity-60 cursor-not-allowed'
               }`}
             >
@@ -153,9 +153,9 @@ export function IntroView({
       <button
         type="button"
         onClick={handleStart}
-        className="ref-btn-begin inline-flex items-center gap-3 rounded-full font-display text-lg sm:text-xl font-bold px-9 py-3.5 active:scale-95"
+        className="ref-btn-begin w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 rounded-full font-display text-base sm:text-xl font-bold px-6 sm:px-9 py-3 sm:py-3.5 active:scale-95"
       >
-        <Rocket className="w-5 h-5" />
+        <Rocket className="w-5 h-5 shrink-0" />
         <span>Start Python Adventure! →</span>
       </button>
 

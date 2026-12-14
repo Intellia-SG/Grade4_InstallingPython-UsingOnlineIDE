@@ -74,12 +74,12 @@ export function PythonLabModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/75 backdrop-blur-md p-2 sm:p-5 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Python Lab Interactive Playground"
     >
-      <div className="stage-card w-full max-w-4xl rounded-3xl p-4 sm:p-6 my-auto space-y-4 animate-[fadeIn_0.22s_ease-out]">
+      <div className="stage-card w-full max-w-4xl rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 my-auto space-y-4 animate-[fadeIn_0.22s_ease-out]">
         <div className="flex justify-center -mt-1 mb-1">
           <span className="h-1.5 w-16 rounded-full bg-gradient-to-r from-sky-400 to-violet-400 shadow-[0_0_14px_rgba(56,189,248,0.65)]" />
         </div>

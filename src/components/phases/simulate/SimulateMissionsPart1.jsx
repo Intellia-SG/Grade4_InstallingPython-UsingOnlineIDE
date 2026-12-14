@@ -220,7 +220,7 @@ export function Mission2InstallSimulator({ isCompleted, onComplete, onByteUpdate
       </div>
 
       {/* Stepper Indicator (Steps 1–4) */}
-      <div className="grid grid-cols-4 gap-2 text-center text-[11px] font-extrabold">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-extrabold">
         {[
           { n: 1, label: 'Visit Website', active: simStep === 'step1-visit', done: simStep !== 'step1-visit' },
           {

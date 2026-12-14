@@ -17,7 +17,7 @@ export function StageCard({ children, accentColor = 'cyan', className = '' }) {
 
   return (
     <div
-      className={`glass-card relative w-full max-w-[1100px] mx-auto rounded-[24px] p-5 sm:p-7 animate-[fadeIn_0.35s_ease] ${className}`}
+      className={`glass-card relative w-full max-w-[1100px] mx-auto rounded-2xl sm:rounded-[24px] p-3.5 sm:p-6 md:p-7 animate-[fadeIn_0.35s_ease] ${className}`}
     >
       <div className="flex justify-center -mt-1 mb-3">
         <span className={`h-1 w-14 rounded-full ${glowMap[accentColor] || glowMap.cyan}`} />

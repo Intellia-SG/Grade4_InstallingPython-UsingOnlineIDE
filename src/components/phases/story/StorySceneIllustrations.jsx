@@ -104,7 +104,7 @@ export function Scene2Illustration() {
       </div>
 
       {/* 5-Stage Animated Chain */}
-      <div className="grid grid-cols-5 gap-1.5 items-center">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 items-center">
         {INSTALL_SEQ.map((item, idx) => {
           const active = idx === step;
           const passed = idx <= step;

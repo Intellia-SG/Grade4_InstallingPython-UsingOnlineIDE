@@ -85,9 +85,9 @@ export function HeaderNav({
       {/* Center: Reference .journey-bar capsule */}
       <nav
         aria-label="Lesson Phases"
-        className="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar rounded-full bg-[#120e34]/85 backdrop-blur-lg border border-white/15 px-3 sm:px-5 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+        className="order-3 lg:order-2 w-full lg:w-auto max-w-full flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar rounded-full bg-[#150b3d]/90 backdrop-blur-lg border border-violet-300/20 px-2.5 sm:px-5 py-2 shadow-[0_8px_32px_rgba(6,3,22,0.5)]"
       >
-        <div className="flex items-center gap-1.5 sm:gap-2 min-w-max">
+        <div className="flex items-center gap-1 sm:gap-2 min-w-max mx-auto">
           {PHASES.map((phase, idx) => {
             const Icon = PHASE_ICONS[phase.id];
             const isCompleted = completedPhases.includes(phase.id);
@@ -114,7 +114,7 @@ export function HeaderNav({
                   }`}
                 >
                   <span
-                    className={`w-8 h-8 rounded-full border-[1.5px] flex items-center justify-center transition-all shrink-0 ${
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[1.5px] flex items-center justify-center transition-all shrink-0 ${
                       isCurrent
                         ? 'bg-[#00e5ff] border-white text-[#0a0a2e] font-black shadow-[0_0_16px_rgba(0,229,255,0.8)]'
                         : isCompleted
@@ -134,7 +134,7 @@ export function HeaderNav({
                   </span>
 
                   <span
-                    className={`transition-colors ${
+                    className={`hidden min-[400px]:inline transition-colors ${
                       isCurrent
                         ? 'text-white font-extrabold'
                         : isCompleted
