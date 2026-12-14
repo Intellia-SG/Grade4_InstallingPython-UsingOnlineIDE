@@ -110,11 +110,17 @@ export default function App() {
     <div className="cosmos-bg min-h-screen relative overflow-x-hidden flex flex-col">
       {/* Subtle floating code symbols matching reference */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden select-none z-0" aria-hidden="true">
-        {BG_TOKENS.map((tok) => (
+        {BG_TOKENS.map((tok, idx) => (
           <span
             key={tok.text}
-            style={{ top: tok.top, left: tok.left, right: tok.right, animationDelay: tok.delay }}
-            className="float-token absolute font-mono font-bold text-lg sm:text-2xl text-violet-300/[0.08]"
+            style={{
+              top: tok.top,
+              left: tok.left,
+              right: tok.right,
+              animationDuration: `${22 + (idx % 4) * 5}s`,
+              animationDelay: tok.delay,
+            }}
+            className="float-token absolute font-display font-bold text-2xl sm:text-4xl text-white/[0.05]"
           >
             {tok.text}
           </span>

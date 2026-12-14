@@ -176,19 +176,19 @@ export function ReflectView({ onOpenLab, onBadgeEarned }) {
   return (
     <StageCard accentColor="orange">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-400/40 flex items-center justify-center shrink-0">
+      <div className="ref-phase-header flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-[#ffd54f]/15 border border-[#ffd54f]/40 flex items-center justify-center shrink-0">
             <ReflectIcon className="w-5 h-5" />
           </span>
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-orange-300">
+            <p className="text-xs font-black uppercase tracking-wider text-[#00e5ff]">
               PHASE 5 — REFLECT &amp; ACHIEVEMENTS
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
               You&apos;re a Python Superstar!
             </h1>
-            <p className="text-xs sm:text-sm text-indigo-100 font-semibold">
+            <p className="text-xs sm:text-sm text-white/75 font-semibold">
               Look at your amazing achievements and share what you discovered with Byte!
             </p>
           </div>
@@ -201,14 +201,14 @@ export function ReflectView({ onOpenLab, onBadgeEarned }) {
       </div>
 
       {/* Byte Trophy Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#1F154D]/90 border border-violet-400/35 p-4 mb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#121038]/85 border border-white/15 p-4 mb-5">
         <div className="flex items-center gap-3.5">
           <ByteMascot mood={bothCorrect ? 'cheering' : 'happy'} size={58} className="shrink-0" />
-          <p className="text-xs sm:text-sm font-bold text-white leading-snug">
+          <p className="text-xs sm:text-sm font-bold text-white/95 leading-snug">
             &quot;Wow, Explorer! You have completed your Python adventure. Let&apos;s see how many stars and points you collected!&quot;
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-400/40 px-3.5 py-1.5 text-xs font-extrabold text-amber-300 shrink-0 self-start sm:self-center">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#ffd54f]/15 border border-[#ffd54f]/45 px-3.5 py-1.5 text-xs font-extrabold text-[#ffd54f] shrink-0 self-start sm:self-center">
           <Trophy className="w-4 h-4" />
           <span>{unlockedBadgeCount}/8 Badges</span>
         </div>
@@ -416,10 +416,10 @@ export function ReflectView({ onOpenLab, onBadgeEarned }) {
           type="button"
           disabled={!bothAnswered}
           onClick={handleCompleteAdventure}
-          className={`inline-flex items-center gap-2 rounded-full font-extrabold text-sm px-6 py-3 transition-all active:scale-95 ${
+          className={`inline-flex items-center gap-2 rounded-full font-extrabold text-sm px-7 py-3 transition-all active:scale-95 ${
             bothAnswered
-              ? 'bg-amber-400 hover:bg-amber-300 text-[#1A103D] shadow-lg shadow-amber-500/25'
-              : 'bg-amber-400/35 text-amber-100/60 cursor-not-allowed'
+              ? 'ref-btn-begin'
+              : 'bg-white/[0.08] border border-white/15 text-white/45 cursor-not-allowed'
           }`}
         >
           <Trophy className="w-4 h-4" />

@@ -193,7 +193,7 @@ export function PracticeView({ onCompletePhase }) {
   return (
     <StageCard accentColor="emerald">
       {/* A. WELCOME HEADER + LIVE SCOREBOARD BADGES */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+      <div className="ref-phase-header flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <ByteMascot
             mood={championUnlocked ? 'cheering' : 'happy'}
@@ -201,24 +201,24 @@ export function PracticeView({ onCompletePhase }) {
             className="animate-float-slow shrink-0"
           />
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">
+            <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#00e5ff]">
               <PracticeIcon className="w-3.5 h-3.5" />
               <span>PHASE 4 — PRACTICE ARCADE</span>
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
               Byte&apos;s Coding Carnival
             </h1>
-            <p className="text-xs sm:text-sm font-bold text-amber-300">
+            <p className="text-xs sm:text-sm font-bold text-[#ffd54f]">
               10 exciting missions. One coding adventure!
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-[#120A33] border border-amber-400/40 px-3.5 py-1.5 text-xs font-extrabold text-amber-300 tabular-nums">
+          <span className="rounded-full bg-white/[0.08] border border-[#ffd54f]/40 px-3.5 py-1.5 text-xs font-extrabold text-[#ffd54f] tabular-nums">
             ⭐ Stars: {totalStars} / 30
           </span>
-          <span className="rounded-full bg-[#120A33] border border-sky-400/40 px-3.5 py-1.5 text-xs font-extrabold text-sky-300 tabular-nums">
+          <span className="rounded-full bg-white/[0.08] border border-[#00e5ff]/40 px-3.5 py-1.5 text-xs font-extrabold text-[#00e5ff] tabular-nums">
             ⚡ XP: {totalXP}
           </span>
           <VoiceButton
@@ -228,7 +228,7 @@ export function PracticeView({ onCompletePhase }) {
           <button
             type="button"
             onClick={onCompletePhase}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#24185B] hover:bg-[#31217A] border border-violet-400/35 px-4 py-2 text-xs font-extrabold text-indigo-100 transition-all"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 px-4 py-2 text-xs font-extrabold text-white transition-all"
           >
             <span>Reflect Phase</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -280,27 +280,27 @@ export function PracticeView({ onCompletePhase }) {
       </div>
 
       {/* C. FEATURED MISSION SPOTLIGHT */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#211554] via-[#1B1348] to-[#14204D] border border-amber-400/45 p-4 sm:p-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="rounded-2xl bg-[#121038]/90 border border-[#00e5ff]/45 p-4 sm:p-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_8px_28px_rgba(0,0,0,0.4)]">
         <div className="flex items-start sm:items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#100930] border border-amber-400/50 flex items-center justify-center text-3xl shrink-0 shadow-lg">
+          <div className="w-16 h-16 rounded-2xl bg-[#0d0a2d] border border-[#ffd54f]/50 flex items-center justify-center text-3xl shrink-0 shadow-lg">
             {recommendedMission.emoji}
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-amber-400 text-[#1A103D] px-2.5 py-0.5 text-[10px] font-extrabold uppercase">
+              <span className="rounded-full bg-[#ffd54f] text-[#0a0a2e] px-2.5 py-0.5 text-[10px] font-extrabold uppercase">
                 {completedCount === 10 ? 'Replay Mission' : 'Recommended Next'}
               </span>
-              <span className="text-xs font-bold text-sky-300">
+              <span className="text-xs font-bold text-[#00e5ff]">
                 Mission {recommendedMission.id} • {recommendedMission.difficulty}
               </span>
               {recommendedMission.signature && (
-                <span className="text-[11px] font-extrabold text-amber-300">⭐ Signature Mission</span>
+                <span className="text-[11px] font-extrabold text-[#ffd54f]">⭐ Signature Mission</span>
               )}
             </div>
             <h2 className="font-display text-lg sm:text-xl font-bold text-white">
               {recommendedMission.title}
             </h2>
-            <p className="text-xs sm:text-sm text-indigo-100 max-w-2xl">
+            <p className="text-xs sm:text-sm text-white/85 max-w-2xl">
               {recommendedMission.story}
             </p>
           </div>
@@ -309,7 +309,7 @@ export function PracticeView({ onCompletePhase }) {
         <button
           type="button"
           onClick={() => openMission(recommendedMission.id)}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#1A103D] font-extrabold text-sm px-6 py-3 shadow-lg shadow-amber-500/25 shrink-0 transition-all active:scale-95"
+          className="ref-btn-begin inline-flex items-center justify-center gap-2 rounded-full font-extrabold text-sm px-6 py-3 shrink-0 active:scale-95"
         >
           <Play className="w-4 h-4 fill-current" />
           <span>Start Mission</span>

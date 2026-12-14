@@ -53,25 +53,25 @@ export function SimulateView({ onCompletePhase }) {
   };
 
   return (
-    <StageCard accentColor="blue">
-      {/* Header matching existing Intellia360 Simulate shell */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center shrink-0">
+    <StageCard accentColor="cyan">
+      {/* Header matching Intellia360 Simulate shell */}
+      <div className="ref-phase-header flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-[#00e5ff]/15 border border-[#00e5ff]/35 flex items-center justify-center shrink-0">
             <SimulateIcon className="w-5 h-5" />
           </span>
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-blue-300">
+            <p className="text-xs font-black uppercase tracking-wider text-[#00e5ff]">
               PHASE 3 — SIMULATE • BYTE&apos;S PYTHON CONTROL ROOM
             </p>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
               Become a Junior Computer Engineer!
             </h2>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[#120A33] border border-sky-400/35 px-3 py-1 text-xs font-extrabold text-sky-200 tabular-nums">
+          <span className="rounded-full bg-white/[0.08] border border-[#00e5ff]/40 px-3.5 py-1 text-xs font-extrabold text-[#00e5ff] tabular-nums">
             Missions {completedCount}/4
           </span>
           <VoiceButton
@@ -83,13 +83,13 @@ export function SimulateView({ onCompletePhase }) {
       </div>
 
       {/* Byte Control Room Assistant Banner */}
-      <div className="flex items-center gap-3 rounded-2xl bg-[#1C144A]/90 border border-sky-400/30 p-3.5 mb-5">
+      <div className="flex items-center gap-3 rounded-2xl bg-[#121038]/85 border border-white/15 p-3.5 mb-5">
         <ByteMascot
           mood={allMissionsDone ? 'cheering' : byteMood}
           size={50}
           className="shrink-0"
         />
-        <p className="text-xs sm:text-sm font-semibold text-indigo-100 leading-snug">
+        <p className="text-xs sm:text-sm font-semibold text-white/95 leading-snug">
           {byteMessage}
         </p>
       </div>
@@ -180,8 +180,8 @@ export function SimulateView({ onCompletePhase }) {
             onClick={onCompletePhase}
             className={`w-full rounded-full py-3 px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
               allMissionsDone
-                ? 'bg-amber-400 hover:bg-amber-300 text-[#1A103D] shadow-lg shadow-amber-500/25 active:scale-95'
-                : 'bg-amber-500/20 border border-amber-400/30 text-amber-200/70 cursor-not-allowed'
+                ? 'ref-btn-primary active:scale-95'
+                : 'bg-white/[0.06] border border-white/15 text-white/50 cursor-not-allowed'
             }`}
           >
             {allMissionsDone ? (

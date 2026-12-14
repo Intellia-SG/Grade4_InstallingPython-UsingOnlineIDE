@@ -67,19 +67,19 @@ export function StoryView({ onCompletePhase }) {
     <div className="space-y-4">
       <StageCard accentColor="cyan">
         {/* Story Header + Voice + Replay */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center shrink-0">
+        <div className="ref-phase-header flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-3">
+            <span className="w-10 h-10 rounded-xl bg-[#00e5ff]/15 border border-[#00e5ff]/35 flex items-center justify-center shrink-0">
               <StoryIcon className="w-5 h-5" />
             </span>
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-sky-300">
+              <p className="text-xs font-black uppercase tracking-wider text-[#00e5ff]">
                 PHASE 2 — STORY
               </p>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
                 {STORY_META.title}
               </h2>
-              <p className="text-xs text-indigo-200 font-semibold">{STORY_META.subtitle}</p>
+              <p className="text-xs text-white/75 font-semibold">{STORY_META.subtitle}</p>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export function StoryView({ onCompletePhase }) {
             <button
               type="button"
               onClick={() => goScene(0)}
-              className="inline-flex items-center gap-1 rounded-full bg-[#24185B] hover:bg-[#31217A] border border-white/15 px-3 py-1.5 text-xs font-bold text-indigo-100"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/25 px-3.5 py-1.5 text-xs font-bold text-white transition-all"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Start Over</span>
@@ -139,23 +139,23 @@ export function StoryView({ onCompletePhase }) {
           <div className="lg:col-span-6">{renderIllustration()}</div>
 
           <div className="lg:col-span-6 space-y-4">
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-amber-300 leading-tight">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#ffd54f] leading-tight">
               {scene.title}
             </h3>
 
-            <p className="text-sm sm:text-base text-indigo-100 leading-relaxed font-semibold">
+            <p className="text-sm sm:text-base text-white/95 leading-relaxed font-semibold">
               {scene.storyText}
             </p>
 
             {/* Concise Concept Callout */}
-            <div className="rounded-xl bg-[#110930] border border-sky-400/35 px-4 py-2.5 text-xs sm:text-sm font-bold text-sky-200">
+            <div className="rounded-2xl bg-[#0e0b2c]/85 border border-[#00e5ff]/35 px-4 py-3 text-xs sm:text-sm font-bold text-[#00e5ff]">
               💡 {scene.conceptNote}
             </div>
 
-            {/* White Byte Speech Bubble matching reference design */}
-            <div className="flex items-center gap-3 rounded-2xl bg-white text-[#1A103D] px-4 py-3 shadow-xl">
+            {/* Byte Speech Bubble Card */}
+            <div className="flex items-center gap-3 rounded-2xl bg-[#121038]/90 border border-white/20 text-white px-4 py-3 shadow-lg">
               <ByteMascot mood={scene.byteMood} size={44} className="shrink-0" />
-              <p className="text-xs sm:text-sm font-extrabold leading-snug">
+              <p className="text-xs sm:text-sm font-extrabold leading-snug text-white/95">
                 &quot;{scene.dialogue}&quot;
               </p>
             </div>
@@ -171,8 +171,8 @@ export function StoryView({ onCompletePhase }) {
           disabled={sceneIdx === 0}
           className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold border transition-all ${
             sceneIdx === 0
-              ? 'opacity-40 cursor-not-allowed bg-[#18103D] border-white/10 text-indigo-300'
-              : 'bg-[#1D144B] hover:bg-[#2A1D66] border-white/15 text-white'
+              ? 'opacity-45 cursor-not-allowed bg-white/[0.05] border-white/15 text-white/60'
+              : 'bg-white/[0.08] hover:bg-white/[0.16] border-white/25 text-white'
           }`}
         >
           <ArrowLeft className="w-4 h-4" />
@@ -189,10 +189,10 @@ export function StoryView({ onCompletePhase }) {
               onClick={() => goScene(idx)}
               className={`h-2.5 rounded-full transition-all ${
                 idx === sceneIdx
-                  ? 'w-6 bg-amber-400'
+                  ? 'w-6 bg-[#00e5ff] shadow-[0_0_10px_rgba(0,229,255,0.8)]'
                   : idx < sceneIdx
-                    ? 'w-2.5 bg-emerald-400'
-                    : 'w-2.5 bg-indigo-400/35 hover:bg-indigo-300/60'
+                    ? 'w-2.5 bg-[#4caf50]'
+                    : 'w-2.5 bg-white/20 hover:bg-white/40'
               }`}
             />
           ))}
@@ -201,7 +201,7 @@ export function StoryView({ onCompletePhase }) {
         <button
           type="button"
           onClick={handleNext}
-          className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#1A103D] font-extrabold text-xs sm:text-sm px-6 py-2.5 shadow-lg shadow-amber-500/25 transition-all active:scale-95"
+          className="ref-btn-primary inline-flex items-center gap-1.5 rounded-full font-extrabold text-xs sm:text-sm px-6 py-2.5 active:scale-95"
         >
           <span>
             {sceneIdx === STORY_SCENES.length - 1 ? 'Continue to Simulate' : 'Next Scene'}

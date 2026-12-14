@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   Volume2,
-  ArrowRight,
   RotateCcw,
   Zap,
   Check,
@@ -26,82 +25,18 @@ import { narrate, preloadNarration } from '../../utils/audio.js';
 import { introNarration } from '../../utils/narration.js';
 
 const JOURNEY_STEPS = [
-  {
-    id: 'wonder',
-    label: 'Wonder',
-    desc: 'Discover Python',
-    icon: WonderIcon,
-    ring: 'border-amber-400/80 bg-amber-500/15 shadow-[0_0_16px_rgba(251,191,36,0.28)]',
-    idleRing: 'border-amber-400/40 bg-amber-500/10',
-    labelColor: 'text-amber-300',
-  },
-  {
-    id: 'story',
-    label: 'Story',
-    desc: 'Explore Python Installation & Online IDE',
-    icon: StoryIcon,
-    ring: 'border-sky-400/80 bg-sky-500/15 shadow-[0_0_16px_rgba(56,189,248,0.28)]',
-    idleRing: 'border-sky-400/40 bg-sky-500/10',
-    labelColor: 'text-sky-300',
-  },
-  {
-    id: 'simulate',
-    label: 'Simulate',
-    desc: 'Prepare a Computer and Explore the IDE',
-    icon: SimulateIcon,
-    ring: 'border-blue-400/80 bg-blue-500/15 shadow-[0_0_16px_rgba(96,165,250,0.28)]',
-    idleRing: 'border-blue-400/40 bg-blue-500/10',
-    labelColor: 'text-blue-300',
-  },
-  {
-    id: 'practice',
-    label: 'Practice',
-    desc: 'Play Python Coding Games',
-    icon: PracticeIcon,
-    ring: 'border-emerald-400/80 bg-emerald-500/15 shadow-[0_0_16px_rgba(52,211,153,0.28)]',
-    idleRing: 'border-emerald-400/40 bg-emerald-500/10',
-    labelColor: 'text-emerald-300',
-  },
-  {
-    id: 'reflect',
-    label: 'Reflect',
-    desc: 'Test Your Knowledge & Earn Rewards',
-    icon: ReflectIcon,
-    ring: 'border-orange-400/80 bg-orange-500/15 shadow-[0_0_16px_rgba(251,146,60,0.28)]',
-    idleRing: 'border-orange-400/40 bg-orange-500/10',
-    labelColor: 'text-amber-300',
-  },
+  { id: 'wonder', label: 'Wonder', desc: 'Discover Python', icon: WonderIcon },
+  { id: 'story', label: 'Story', desc: 'Explore Python Installation & Online IDE', icon: StoryIcon },
+  { id: 'simulate', label: 'Simulate', desc: 'Prepare a Computer and Explore the IDE', icon: SimulateIcon },
+  { id: 'practice', label: 'Practice', desc: 'Play Python Coding Games', icon: PracticeIcon },
+  { id: 'reflect', label: 'Reflect', desc: 'Test Your Knowledge & Earn Rewards', icon: ReflectIcon },
 ];
 
 const FEATURE_CARDS = [
-  {
-    icon: InstallCardIcon,
-    badgeBg: 'bg-sky-500/15 border-sky-400/35',
-    hoverBorder: 'hover:border-sky-400/45',
-    titleColor: 'text-sky-300',
-    title: 'Python Installation',
-    subtitle: 'Get your computer ready',
-  },
-  {
-    icon: OnlineIdeCardIcon,
-    badgeBg: 'bg-violet-500/15 border-violet-400/35',
-    hoverBorder: 'hover:border-violet-400/50',
-    titleColor: 'text-violet-200',
-    title: 'Online IDE',
-    subtitle: 'Explore coding in your browser',
-  },
-  {
-    icon: MissionsCardIcon,
-    badgeBg: 'bg-amber-500/15 border-amber-400/35',
-    hoverBorder: 'hover:border-amber-400/45',
-    titleColor: 'text-amber-300',
-    title: 'Python Missions',
-    subtitle: 'Earn XP, stars and badges',
-  },
+  { icon: InstallCardIcon, title: 'Python Installation', subtitle: 'Get your computer ready' },
+  { icon: OnlineIdeCardIcon, title: 'Online IDE', subtitle: 'Explore coding in your browser' },
+  { icon: MissionsCardIcon, title: 'Python Missions', subtitle: 'Earn XP, stars and badges' },
 ];
-
-const WELCOME_SPEECH =
-  "Hey, Explorer! I'm Byte. Today, we're going on an exciting adventure to discover Python, prepare our computer and write our very first program!";
 
 export function IntroView({
   completedPhases,
@@ -130,191 +65,138 @@ export function IntroView({
     setXpEarned(0);
   };
 
-  const renderPhaseNode = (step, idx) => {
-    const Icon = step.icon;
-    const isCompleted = completedPhases.includes(step.id);
-    const isUnlocked = idx <= unlockedPhaseIndex || isCompleted;
-    const isActiveNext = idx === unlockedPhaseIndex && !isCompleted;
-
-    return (
-      <button
-        key={step.id}
-        type="button"
-        disabled={!isUnlocked}
-        onClick={() => isUnlocked && onSelectPhase(step.id)}
-        className={`group flex flex-col items-center text-center w-28 sm:w-32 transition-all ${
-          isUnlocked ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-not-allowed opacity-60'
-        }`}
-      >
-        <div
-          className={`relative w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all ${
-            isCompleted
-              ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.28)]'
-              : isActiveNext
-                ? step.ring
-                : isUnlocked
-                  ? `${step.idleRing} group-hover:scale-105`
-                  : 'bg-[#120A33] border-white/15 opacity-75'
-          }`}
-        >
-          {isCompleted ? (
-            <span className="w-6 h-6 rounded-md bg-emerald-500 text-[#052E16] flex items-center justify-center">
-              <Check className="w-4 h-4 stroke-[3]" />
-            </span>
-          ) : (
-            <Icon className="w-6 h-6" />
-          )}
-
-          {!isUnlocked && (
-            <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#1B1347] border border-white/20 flex items-center justify-center">
-              <Lock className="w-2.5 h-2.5 text-indigo-300" />
-            </span>
-          )}
-        </div>
-
-        <span
-          className={`text-xs font-extrabold mt-1.5 ${
-            isCompleted ? 'text-emerald-300' : isActiveNext ? step.labelColor : 'text-white'
-          }`}
-        >
-          {step.label}
-        </span>
-        <span className="text-[10px] text-indigo-200/85 leading-tight mt-0.5">{step.desc}</span>
-      </button>
-    );
-  };
-
   return (
-    <div className="w-full max-w-3xl mx-auto flex flex-col items-center text-center space-y-4 sm:space-y-5 py-1 animate-[fadeIn_0.25s_ease-out]">
-      {/* Top Module Badge */}
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#191142]/90 border border-amber-400/35 px-4 py-1 text-[11px] font-extrabold tracking-wider text-amber-300 shadow-md">
-        <Sparkles className="w-3 h-3" />
+    <div className="w-full max-w-[880px] mx-auto flex flex-col items-center text-center space-y-5 py-2 animate-[fadeIn_0.5s_ease]">
+      {/* Reference .grade-badge-pill */}
+      <div className="inline-flex items-center gap-1.5 rounded-full bg-[#00e5ff]/15 border border-[#00e5ff]/40 px-4 py-1.5 text-xs sm:text-sm font-extrabold tracking-wider text-[#00e5ff] uppercase">
+        <Sparkles className="w-3.5 h-3.5" />
         <span>GRADE 4 CODING • PYTHON MODULE</span>
-      </span>
-
-      {/* Main Heading */}
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl sm:text-4xl md:text-[2.85rem] font-bold text-white tracking-tight leading-tight">
-          Byte&apos;s{' '}
-          <span className="text-amber-400 drop-shadow-[0_0_14px_rgba(251,191,36,0.3)]">
-            Python
-          </span>{' '}
-          <span className="text-sky-300 drop-shadow-[0_0_12px_rgba(56,189,248,0.22)]">
-            Adventure
-          </span>
-        </h1>
-
-        {/* Byte Mascot Centered Below Heading */}
-        <div className="flex justify-center pt-1">
-          <ByteMascot
-            mood={byteReacted ? 'cheering' : 'happy'}
-            size={66}
-            className="animate-float-slow"
-          />
-        </div>
       </div>
 
-      {/* Rounded White Speech Bubble with Voice Button */}
-      <div className="w-full max-w-2xl rounded-3xl sm:rounded-full bg-white text-[#1A103D] px-5 sm:px-6 py-3 shadow-[0_14px_34px_rgba(6,3,20,0.45)] flex items-center justify-between gap-3">
-        <p className="text-xs sm:text-sm font-extrabold leading-snug text-center flex-1 text-[#24165E]">
-          &quot;Hey, Explorer! I&apos;m Byte. Today, we&apos;re going on an exciting adventure to discover{' '}
-          <span className="text-indigo-700 underline decoration-amber-400 decoration-2 underline-offset-2">
-            Python
-          </span>
-          , prepare our{' '}
-          <span className="text-sky-700">computer</span> and write our very first{' '}
-          <span className="text-emerald-700">program</span>!&quot;
+      {/* Reference .hero-main-title + .hero-subtitle */}
+      <div className="space-y-2">
+        <h1 className="ref-hero-title text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+          Byte&apos;s Python Adventure
+        </h1>
+        <p className="text-base sm:text-xl font-bold text-[#00e5ff] max-w-2xl mx-auto">
+          Discover Python, prepare your computer, explore an Online IDE and become a Junior Python Coder!
+        </p>
+      </div>
+
+      {/* Reference .hero-description-box glass card with Byte + welcome quote + voice button */}
+      <div className="w-full max-w-[740px] glass-card rounded-[24px] px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-center gap-4 text-left">
+        <ByteMascot
+          mood={byteReacted ? 'cheering' : 'happy'}
+          size={64}
+          className="animate-float-slow shrink-0"
+        />
+        <p className="text-sm sm:text-base font-semibold leading-relaxed text-white/95 flex-1 text-center sm:text-left">
+          &quot;Hey, Explorer! I&apos;m Byte. Today, we&apos;re going on an exciting adventure to discover Python, prepare our computer and write our very first program!&quot;
         </p>
         <button
           type="button"
           onClick={() => narrate(introNarration())}
           aria-label="Hear Byte's welcome voice"
-          className="w-9 h-9 rounded-full bg-[#24165E] hover:bg-[#321F80] text-amber-300 flex items-center justify-center shrink-0 shadow-md transition-all active:scale-95"
+          title="Hear Byte's welcome voice"
+          className="w-10 h-10 rounded-full border-[1.5px] border-[#ffc107]/50 bg-[#121038]/90 hover:border-[#ffd54f] hover:shadow-[0_0_16px_rgba(255,213,79,0.4)] text-[#ffd54f] flex items-center justify-center shrink-0 transition-all hover:scale-110 active:scale-95"
         >
           <Volume2 className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Subheading */}
-      <p className="text-xs sm:text-sm text-indigo-100/95 font-semibold max-w-lg leading-relaxed px-2">
-        Discover <span className="text-sky-300 font-bold">Python</span>, prepare your computer, explore an{' '}
-        <span className="text-amber-300 font-bold">Online IDE</span> and become a{' '}
-        <span className="text-emerald-300 font-bold">Junior Python Coder</span>!
-      </p>
+      {/* Reference .phase-cards-row (5-column horizontal glass card grid) */}
+      <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        {JOURNEY_STEPS.map((step, idx) => {
+          const Icon = step.icon;
+          const isCompleted = completedPhases.includes(step.id);
+          const isUnlocked = idx <= unlockedPhaseIndex || isCompleted;
 
-      {/* Central Card: YOUR PYTHON LEARNING JOURNEY */}
-      <section className="stage-card w-full max-w-2xl rounded-2xl p-4 sm:p-6 space-y-4">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300/90">
-          YOUR PYTHON LEARNING JOURNEY
-        </p>
+          return (
+            <button
+              key={step.id}
+              type="button"
+              disabled={!isUnlocked}
+              onClick={() => isUnlocked && onSelectPhase(step.id)}
+              title={isUnlocked ? `Open ${step.label}` : `Complete previous phase to unlock ${step.label}`}
+              className={`relative rounded-[16px] bg-[#1a164a]/85 border p-4 flex flex-col items-center text-center transition-all ${
+                isCompleted
+                  ? 'border-[#4caf50]/70 hover:-translate-y-1.5 hover:border-[#00e5ff] hover:shadow-[0_8px_24px_rgba(0,229,255,0.3)]'
+                  : isUnlocked
+                    ? 'border-white/15 hover:-translate-y-1.5 hover:bg-[#261e62]/95 hover:border-[#00e5ff] hover:shadow-[0_8px_24px_rgba(0,229,255,0.3)] cursor-pointer'
+                    : 'border-white/10 opacity-60 cursor-not-allowed'
+              }`}
+            >
+              {isCompleted && (
+                <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-[#4caf50] text-white flex items-center justify-center">
+                  <Check className="w-3 h-3 stroke-[3]" />
+                </span>
+              )}
+              {!isUnlocked && (
+                <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-white/10 text-white/60 flex items-center justify-center">
+                  <Lock className="w-3 h-3" />
+                </span>
+              )}
 
-        {/* Row 1: Wonder -> Story -> Simulate */}
-        <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-4">
-          {renderPhaseNode(JOURNEY_STEPS[0], 0)}
-          <ArrowRight className="hidden sm:block w-4 h-4 text-indigo-400/55 mt-3.5 shrink-0" />
-          {renderPhaseNode(JOURNEY_STEPS[1], 1)}
-          <ArrowRight className="hidden sm:block w-4 h-4 text-indigo-400/55 mt-3.5 shrink-0" />
-          {renderPhaseNode(JOURNEY_STEPS[2], 2)}
-        </div>
+              <div className="w-10 h-10 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center mb-2.5">
+                <Icon className="w-5 h-5" />
+              </div>
+              <h3 className="font-display text-lg font-bold text-white leading-tight mb-1">
+                {step.label}
+              </h3>
+              <span className="text-xs text-white/75 leading-snug">{step.desc}</span>
+            </button>
+          );
+        })}
+      </div>
 
-        {/* Row 2: Practice -> Reflect */}
-        <div className="flex flex-wrap items-start justify-center gap-3 sm:gap-6">
-          {renderPhaseNode(JOURNEY_STEPS[3], 3)}
-          <ArrowRight className="hidden sm:block w-4 h-4 text-indigo-400/55 mt-3.5 shrink-0" />
-          {renderPhaseNode(JOURNEY_STEPS[4], 4)}
-        </div>
-      </section>
-
-      {/* Main Yellow CTA */}
+      {/* Reference .btn-begin-journey (Sunset Orange Gradient Pill) */}
       <button
         type="button"
         onClick={handleStart}
-        className="inline-flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#1A103D] font-extrabold text-sm sm:text-base px-8 py-3.5 shadow-[0_8px_26px_rgba(251,191,36,0.3)] transition-all hover:-translate-y-0.5 active:scale-95"
+        className="ref-btn-begin inline-flex items-center gap-3 rounded-full font-display text-lg sm:text-xl font-bold px-9 py-3.5 active:scale-95"
       >
-        <Rocket className="w-4 h-4" />
+        <Rocket className="w-5 h-5" />
         <span>Start Python Adventure! →</span>
       </button>
 
-      {/* 3 Informational Feature Cards */}
-      <div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+      {/* Reference .bottom-feature-tags */}
+      <div className="flex flex-wrap items-center justify-center gap-3">
         {FEATURE_CARDS.map((card) => {
           const Icon = card.icon;
           return (
             <div
               key={card.title}
-              className={`rounded-2xl bg-[#150D38]/85 border border-violet-400/20 ${card.hoverBorder} px-4 py-3.5 flex flex-col items-center text-center space-y-1.5 transition-all hover:-translate-y-0.5`}
+              className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] border border-white/15 px-4 py-2 text-xs sm:text-sm font-bold text-[#ffd54f]"
             >
-              <span className={`w-9 h-9 rounded-xl border flex items-center justify-center ${card.badgeBg}`}>
-                <Icon className="w-5 h-5" />
-              </span>
-              <p className={`text-xs font-extrabold ${card.titleColor}`}>{card.title}</p>
-              <p className="text-[11px] text-indigo-200/85">{card.subtitle}</p>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span>{card.title}</span>
+              <span className="text-white/65 font-semibold hidden sm:inline">• {card.subtitle}</span>
             </div>
           );
         })}
       </div>
 
       {/* Bottom Progress & Reset Strip */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 pb-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#150D38]/90 border border-sky-400/20 px-3.5 py-1.5 text-[11px] font-bold text-indigo-100 tabular-nums">
-          <ClipboardCheck className="w-3.5 h-3.5 text-sky-300" />
+      <div className="flex flex-wrap items-center justify-center gap-2.5 pb-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#121038]/90 border border-white/15 px-3.5 py-1.5 text-xs font-bold text-white/90 tabular-nums">
+          <ClipboardCheck className="w-3.5 h-3.5 text-[#00e5ff]" />
           <span>Learning Progress:</span>
-          <span className="text-sky-300 font-extrabold">{completedPhases.length}/5</span>
+          <span className="text-[#00e5ff] font-extrabold">{completedPhases.length}/5</span>
           <span>Phases</span>
         </span>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#150D38]/90 border border-amber-400/20 px-3.5 py-1.5 text-[11px] font-bold text-indigo-100 tabular-nums">
-          <Zap className="w-3.5 h-3.5 text-amber-400" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#121038]/90 border border-white/15 px-3.5 py-1.5 text-xs font-bold text-white/90 tabular-nums">
+          <Zap className="w-3.5 h-3.5 text-[#ffd54f]" />
           <span>XP Earned:</span>
-          <span className="text-amber-300 font-extrabold">{xpEarned} XP</span>
+          <span className="text-[#ffd54f] font-extrabold">{xpEarned} XP</span>
         </span>
 
         <button
           type="button"
           onClick={handleFreshStart}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#150D38]/90 hover:bg-[#221656] border border-white/15 px-3.5 py-1.5 text-[11px] font-bold text-indigo-200/85 hover:text-white transition-all active:scale-95"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#121038]/90 hover:bg-[#231e5a] border border-white/15 px-3.5 py-1.5 text-xs font-bold text-white/75 hover:text-white transition-all active:scale-95"
         >
-          <RotateCcw className="w-3 h-3 text-violet-300" />
+          <RotateCcw className="w-3 h-3 text-[#00e5ff]" />
           <span>Start Fresh</span>
         </button>
       </div>

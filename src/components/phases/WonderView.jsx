@@ -143,31 +143,31 @@ export function WonderView({ onCompletePhase }) {
   };
 
   return (
-    <StageCard accentColor="amber">
+    <StageCard accentColor="cyan">
       {/* Phase Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0">
+      <div className="ref-phase-header flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-[#00e5ff]/15 border border-[#00e5ff]/35 flex items-center justify-center shrink-0">
             <WonderIcon className="w-5 h-5" />
           </span>
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
+            <p className="text-xs font-black uppercase tracking-wider text-[#00e5ff]">
               PHASE 1 — WONDER
             </p>
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
               {WONDER_INTRO.title}
             </h2>
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 px-3 py-1 text-xs font-extrabold text-amber-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ffd54f]/15 border border-[#ffd54f]/40 px-3.5 py-1 text-xs font-extrabold text-[#ffd54f]">
           <PythonLogoSvg size={16} />
           <span>{discoveredBothWays ? '2 Ways Discovered!' : '1 Little Mystery'}</span>
         </span>
       </div>
 
       {/* Refined Byte Introduction Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#1F154D]/90 border border-violet-400/30 p-4 mb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#121038]/85 border border-white/15 p-4 mb-5">
         <div className="flex items-start sm:items-center gap-3.5">
           <ByteMascot
             mood={discoveredBothWays ? 'cheering' : selectedObj?.byteMood || 'curious'}
@@ -175,8 +175,8 @@ export function WonderView({ onCompletePhase }) {
             className="shrink-0"
           />
           <div className="space-y-1">
-            <p className="text-xs font-extrabold text-amber-300">{WONDER_INTRO.greeting}</p>
-            <p className="text-xs sm:text-sm text-indigo-100 font-semibold leading-relaxed">
+            <p className="text-xs font-extrabold text-[#ffd54f]">{WONDER_INTRO.greeting}</p>
+            <p className="text-xs sm:text-sm text-white/95 font-semibold leading-relaxed">
               {WONDER_INTRO.introParagraph}
             </p>
           </div>
@@ -277,9 +277,9 @@ export function WonderView({ onCompletePhase }) {
       </div>
 
       {/* Completion Banner & Button */}
-      <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#1A1245] border border-violet-400/30 p-4">
-        <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-emerald-200">
-          <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
+      <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#121038]/85 border border-white/15 p-4">
+        <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#00e676]">
+          <Sparkles className="w-4 h-4 text-[#ffd54f] shrink-0" />
           <span>
             {discoveredBothWays
               ? WONDER_INTRO.completionMessage
@@ -290,7 +290,7 @@ export function WonderView({ onCompletePhase }) {
         <button
           type="button"
           onClick={onCompletePhase}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#1A103D] font-extrabold text-xs sm:text-sm px-6 py-2.5 shadow-lg shadow-amber-500/25 shrink-0 transition-all active:scale-95"
+          className="ref-btn-primary inline-flex items-center justify-center gap-2 rounded-full font-extrabold text-xs sm:text-sm px-6 py-2.5 shrink-0 active:scale-95"
         >
           <span>Let&apos;s Discover the Story</span>
           <ArrowRight className="w-4 h-4" />

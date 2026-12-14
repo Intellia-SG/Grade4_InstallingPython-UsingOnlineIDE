@@ -24,38 +24,10 @@ const PHASE_ICONS = {
   reflect: ReflectIcon,
 };
 
-const PHASE_ACCENTS = {
-  wonder: {
-    activeBtn: 'bg-amber-500/20 border border-amber-300/75 text-white shadow-[0_0_14px_rgba(251,191,36,0.3)]',
-    badge: 'bg-amber-400/15 border-amber-400/45',
-    numActive: 'bg-amber-400 text-[#1A103D]',
-  },
-  story: {
-    activeBtn: 'bg-sky-500/20 border border-sky-300/75 text-white shadow-[0_0_14px_rgba(56,189,248,0.3)]',
-    badge: 'bg-sky-400/15 border-sky-400/45',
-    numActive: 'bg-sky-400 text-[#091834]',
-  },
-  simulate: {
-    activeBtn: 'bg-blue-500/20 border border-blue-300/75 text-white shadow-[0_0_14px_rgba(96,165,250,0.3)]',
-    badge: 'bg-blue-400/15 border-blue-400/45',
-    numActive: 'bg-blue-400 text-[#091834]',
-  },
-  practice: {
-    activeBtn: 'bg-emerald-500/20 border border-emerald-300/75 text-white shadow-[0_0_14px_rgba(52,211,153,0.3)]',
-    badge: 'bg-emerald-400/15 border-emerald-400/45',
-    numActive: 'bg-emerald-400 text-[#052E16]',
-  },
-  reflect: {
-    activeBtn: 'bg-orange-500/20 border border-orange-300/75 text-white shadow-[0_0_14px_rgba(251,146,60,0.3)]',
-    badge: 'bg-orange-400/15 border-orange-400/45',
-    numActive: 'bg-amber-400 text-[#1A103D]',
-  },
-};
-
 /**
- * Floating top navigation bar faithfully matching the Intellia360 Grade 4 shell:
- * - On Home ('intro'): clean top-right Python Lab + Voice toggle only (matching screenshot).
- * - Inside phases: Left Home pill | Center 5-step phase stepper | Right Python Lab + Voice toggle.
+ * Floating top navigation bar aligned with the Intellia360 Reference (.home-btn, .journey-bar, .audio-toggle-btn):
+ * - Intro screen: top-right Python Lab glass pill + circular gold-bordered Audio toggle.
+ * - Inside phases: Left Home glass pill | Center JourneyBar with 32px circular dots, connectors & audio button | Right Python Lab glass pill.
  */
 export function HeaderNav({
   activeView,
@@ -69,138 +41,143 @@ export function HeaderNav({
 }) {
   if (activeView === 'intro') {
     return (
-      <header className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 pb-1 flex items-center justify-end gap-2">
+      <header className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-1 flex items-center justify-end gap-2.5">
         <button
           type="button"
           onClick={onOpenLab}
-          className="inline-flex items-center gap-2 rounded-full bg-[#191246]/90 hover:bg-[#241B61] backdrop-blur-md border border-sky-400/40 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-sky-200 shadow-lg transition-all active:scale-95"
+          className="inline-flex items-center gap-2 rounded-full bg-[#121038]/90 hover:bg-[#231e5a] backdrop-blur-md border border-[#00e5ff]/40 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all hover:scale-105 active:scale-95"
         >
-          <span className="w-5 h-5 rounded-full bg-gradient-to-br from-sky-400/25 to-violet-500/25 border border-sky-400/45 flex items-center justify-center shrink-0">
-            <Terminal className="w-3 h-3 text-sky-300" />
-          </span>
+          <Terminal className="w-4 h-4 text-[#00e5ff]" />
           <span>Python Lab</span>
         </button>
 
         <button
           type="button"
           onClick={onToggleMute}
-          aria-label={isMuted ? 'Unmute voice narration' : 'Mute voice narration'}
+          aria-label={isMuted ? 'Enable Voice Audio' : 'Mute Voice Audio'}
           aria-pressed={!isMuted}
-          className={`w-9 h-9 rounded-full border backdrop-blur-md flex items-center justify-center shadow-lg transition-all active:scale-95 ${
-            isMuted
-              ? 'bg-[#451428]/90 border-rose-500/45 text-rose-200 hover:bg-[#5B1A34]'
-              : 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/30'
-          }`}
+          title={isMuted ? 'Enable Voice Audio' : 'Mute Voice Audio'}
+          className="w-11 h-11 rounded-full border-[1.5px] border-[#ffc107]/50 bg-[#121038]/90 backdrop-blur-md flex items-center justify-center shadow-[0_4px_15px_rgba(0,0,0,0.3)] transition-all hover:scale-110 hover:border-[#ffd54f] hover:shadow-[0_0_20px_rgba(255,213,79,0.4)] active:scale-95"
         >
-          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          {isMuted ? (
+            <VolumeX className="w-5 h-5 text-[#ff6b6b]" />
+          ) : (
+            <Volume2 className="w-5 h-5 text-[#ffd54f]" />
+          )}
         </button>
       </header>
     );
   }
 
   return (
-    <header className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 pb-2 flex flex-wrap items-center justify-between gap-2.5">
-      {/* Left: Home pill */}
+    <header className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2.5">
+      {/* Left: Reference .home-btn glass pill */}
       <button
         type="button"
         onClick={onSelectHome}
-        className="order-1 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold border backdrop-blur-md bg-[#170F3D]/85 border-violet-300/25 text-indigo-100 hover:bg-[#231757] hover:border-violet-300/50 shadow-lg transition-all active:scale-95"
+        title="Return to Intro"
+        className="order-1 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-extrabold border border-white/25 backdrop-blur-md bg-[#121038]/90 text-white hover:bg-[#231e5a] hover:scale-105 shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all active:scale-95"
       >
-        <span className="w-5 h-5 rounded-full bg-violet-400/20 border border-violet-300/40 flex items-center justify-center shrink-0">
-          <Home className="w-3 h-3 text-violet-200" />
-        </span>
+        <Home className="w-4 h-4 text-white" />
         <span>Home</span>
       </button>
 
-      {/* Center: Phase Stepper Pill + Mute Toggle */}
+      {/* Center: Reference .journey-bar capsule */}
       <nav
         aria-label="Lesson Phases"
-        className="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar rounded-full bg-[#130B33]/90 backdrop-blur-md border border-violet-400/25 px-2.5 py-1.5 shadow-xl"
+        className="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar rounded-full bg-[#120e34]/85 backdrop-blur-lg border border-white/15 px-3 sm:px-5 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
       >
-        <div className="flex items-center gap-1 sm:gap-1.5 min-w-max">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-max">
           {PHASES.map((phase, idx) => {
             const Icon = PHASE_ICONS[phase.id];
-            const accent = PHASE_ACCENTS[phase.id] || PHASE_ACCENTS.wonder;
             const isCompleted = completedPhases.includes(phase.id);
             const isCurrent = activeView === phase.id;
             const isUnlocked = idx <= unlockedPhaseIndex || isCompleted;
+            const prevCompleted = idx > 0 && completedPhases.includes(PHASES[idx - 1].id);
 
             return (
               <React.Fragment key={phase.id}>
+                {idx > 0 && (
+                  <span
+                    className={`hidden sm:inline-block w-5 h-[2px] rounded-full transition-colors ${
+                      prevCompleted ? 'bg-[#4caf50]' : 'bg-white/20'
+                    }`}
+                  />
+                )}
                 <button
                   type="button"
                   disabled={!isUnlocked}
                   onClick={() => isUnlocked && onSelectPhase(phase.id)}
-                  title={isUnlocked ? `Open ${phase.label}` : `Complete previous phase to unlock ${phase.label}`}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold transition-all ${
-                    isCurrent
-                      ? accent.activeBtn
-                      : isCompleted
-                        ? 'text-emerald-200 hover:bg-white/10'
-                        : isUnlocked
-                          ? 'text-indigo-100 hover:bg-white/10'
-                          : 'text-indigo-300/45 cursor-not-allowed'
+                  title={isUnlocked ? `Switch to ${phase.label}` : `Complete previous phase to unlock ${phase.label}`}
+                  className={`group inline-flex items-center gap-2 rounded-full px-1.5 py-0.5 text-xs sm:text-sm font-bold transition-all ${
+                    !isUnlocked ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
                   }`}
                 >
-                  {isCompleted && !isCurrent ? (
-                    <span className="w-4 h-4 rounded-full bg-emerald-500 text-[#052E16] flex items-center justify-center">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </span>
-                  ) : !isUnlocked ? (
-                    <Lock className="w-3 h-3 text-indigo-400/50" />
-                  ) : (
-                    <span
-                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                        isCurrent ? accent.numActive : 'bg-white/10 text-indigo-200'
-                      }`}
-                    >
-                      {phase.number}
-                    </span>
-                  )}
                   <span
-                    className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
-                      isUnlocked ? accent.badge : 'bg-white/5 border-white/10 opacity-60'
+                    className={`w-8 h-8 rounded-full border-[1.5px] flex items-center justify-center transition-all shrink-0 ${
+                      isCurrent
+                        ? 'bg-[#00e5ff] border-white text-[#0a0a2e] font-black shadow-[0_0_16px_rgba(0,229,255,0.8)]'
+                        : isCompleted
+                          ? 'bg-[#4caf50] border-[#81c784] text-white font-black'
+                          : isUnlocked
+                            ? 'bg-white/10 border-white/25 text-white group-hover:scale-110 group-hover:border-[#00e5ff] group-hover:shadow-[0_0_14px_rgba(0,229,255,0.5)]'
+                            : 'bg-white/5 border-white/15 text-white/50'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
+                    {!isUnlocked ? (
+                      <Lock className="w-3.5 h-3.5" />
+                    ) : isCompleted && !isCurrent ? (
+                      <Check className="w-4 h-4 stroke-[3]" />
+                    ) : (
+                      <Icon className="w-4 h-4" />
+                    )}
                   </span>
-                  <span>{phase.label}</span>
+
+                  <span
+                    className={`transition-colors ${
+                      isCurrent
+                        ? 'text-white font-extrabold'
+                        : isCompleted
+                          ? 'text-[#81c784]'
+                          : isUnlocked
+                            ? 'text-white/75 group-hover:text-white'
+                            : 'text-white/45'
+                    }`}
+                  >
+                    {phase.label}
+                  </span>
                 </button>
-                {idx < PHASES.length - 1 && (
-                  <span className="hidden sm:inline-block w-3 h-[1.5px] bg-violet-400/25 rounded-full" />
-                )}
               </React.Fragment>
             );
           })}
 
-          <span className="w-[1px] h-4 bg-white/15 mx-1" />
+          <span className="w-[1px] h-5 bg-white/15 mx-1" />
 
-          {/* Audio toggle pill inside stepper */}
+          {/* Circular gold-bordered .journey-audio-btn inside bar */}
           <button
             type="button"
             onClick={onToggleMute}
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold border transition-all ${
-              isMuted
-                ? 'bg-[#451428]/90 border-rose-500/45 text-rose-200 hover:bg-[#5B1A34]'
-                : 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/30'
-            }`}
+            aria-label={isMuted ? 'Enable Voice Audio' : 'Mute Voice Audio'}
             aria-pressed={!isMuted}
+            title={isMuted ? 'Enable Voice Audio' : 'Mute Voice Audio'}
+            className="w-8 h-8 rounded-full border-[1.5px] border-[#ffc107]/50 bg-[#121038]/90 inline-flex items-center justify-center transition-all hover:scale-110 hover:border-[#ffd54f] hover:shadow-[0_0_14px_rgba(255,213,79,0.4)] shrink-0"
           >
-            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            <span>{isMuted ? 'Muted' : 'Voice On'}</span>
+            {isMuted ? (
+              <VolumeX className="w-4 h-4 text-[#ff6b6b]" />
+            ) : (
+              <Volume2 className="w-4 h-4 text-[#ffd54f]" />
+            )}
           </button>
         </div>
       </nav>
 
-      {/* Right: Python Lab pill */}
+      {/* Right: Python Lab glass pill */}
       <button
         type="button"
         onClick={onOpenLab}
-        className="order-2 lg:order-3 inline-flex items-center gap-2 rounded-full bg-[#191246]/90 hover:bg-[#241B61] backdrop-blur-md border border-sky-400/40 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-sky-200 shadow-lg transition-all active:scale-95"
+        className="order-2 lg:order-3 inline-flex items-center gap-2 rounded-full bg-[#121038]/90 hover:bg-[#231e5a] backdrop-blur-md border border-[#00e5ff]/40 px-4 py-2 text-xs sm:text-sm font-extrabold text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-all hover:scale-105 active:scale-95"
       >
-        <span className="w-5 h-5 rounded-full bg-gradient-to-br from-sky-400/25 to-violet-500/25 border border-sky-400/45 flex items-center justify-center shrink-0">
-          <Terminal className="w-3 h-3 text-sky-300" />
-        </span>
+        <Terminal className="w-4 h-4 text-[#00e5ff]" />
         <span>Python Lab</span>
       </button>
     </header>
